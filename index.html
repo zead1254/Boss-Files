@@ -80,8 +80,10 @@ async function onboard(){
 if('Notification'in window&&'PushManager'in window){if(Notification.permission==='default')await ask('🔔 فعّل الإشعارات','عشان يوصلك كل ملف جديد أول ما ينزل. اضغط الزرار وبعدين «السماح».','فعّل الإشعارات',notify);else if(Notification.permission==='granted')notify()}
 if(!installed())await ask('📲 نزّل تطبيق Boss Files','هيبقى على شاشة موبايلك وتفتحه بضغطة.','نزّل التطبيق',async()=>{if(dp){const e=dp;dp=null;e.prompt();await e.userChoice;return}
 return /iphone|ipad|ipod/i.test(navigator.userAgent)?'افتح اللينك في Safari، دوس زر المشاركة، وبعدين «إضافة إلى الشاشة الرئيسية». بعدها افتح التطبيق وفعّل الإشعارات.':'من قائمة المتصفح ⋮ اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». لو فاتح من واتساب، افتح اللينك في Chrome الأول.'})}
+function block(){document.body.innerHTML='<main class="wrap"><div class="box" style="text-align:center;margin-top:30vh"><h2>تم إيقاف دخولك للموقع</h2><p>لو شايف إن ده غلط، كلم صاحب الموقع.</p></div></main>'}
+function visit(name){if(store('ban')==='1')block();post({action:'hello',device:dev,name}).then(r=>r.json()).then(d=>{const was=store('ban')==='1';store('ban',d.banned?'1':'0');if(d.banned)block();else if(was)location.reload()}).catch(()=>{})}
 function greet(){const n=store('name');if(n)$('#hi').textContent='منوّر يا '+n+' 👋'}
-function hello(n){store('seen','1');if(n)store('name',n);$('#w').close();greet();post({action:'hello',device:dev,name:n});onboard()}
+function hello(n){store('seen','1');if(n)store('name',n);$('#w').close();greet();visit(n);onboard()}
 function open_(id){post({action:'open',device:dev,file:id})}
 const row=(f,extra)=>`<div class="f"><div><b>${esc(f.title)}</b><p>${esc(extra||f.caption)}</p></div><a class="btn p" href="${esc(href(f))}" target="_blank" rel="noopener" onclick="open_('${f.id}')">افتح</a><button class="or" onclick="share('${f.id}',this)">📤 شير</button></div>`;
 function render(){const q=$('#q').value.trim().toLowerCase();cur=location.hash.slice(1);const s=subs.find(x=>x.id===cur);
@@ -93,10 +95,10 @@ let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
 function install(){if(dp){dp.prompt();dp=null}else alert('آيفون: افتح في Safari ثم زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».\nأندرويد: من قائمة المتصفح ⋮ اختار «تثبيت التطبيق».')}
 async function notify(){try{if(!('PushManager'in window))return alert('على الآيفون لازم تنزّل التطبيق الأول وتفتحه من الشاشة الرئيسية');if(await Notification.requestPermission()!=='granted')return alert('الإشعارات مقفولة من إعدادات المتصفح');
 const reg=await navigator.serviceWorker.ready,key=Uint8Array.from(atob("BITs5cJq-ODNcREF8f4AW4kLIh_YS4jIbQpp6sfBfKQRuRbqTFIFRwsCmFLQVbLp4BnIi2NEBsKUv276CuTeSks".replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
-const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});if(!(await post({action:'sub',sub})).ok)throw 0;$('#nb').textContent='✅ الإشعارات شغالة'}catch(e){alert('تعذر تفعيل الإشعارات، جرّب تاني')}}
+const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});if(!(await post({action:'sub',sub,device:dev})).ok)throw 0;$('#nb').textContent='✅ الإشعارات شغالة'}catch(e){alert('تعذر تفعيل الإشعارات، جرّب تاني')}}
 let ac;addEventListener('pointerdown',()=>{try{ac=ac||new AudioContext();ac.resume()}catch(e){}});
 function chime(){if(!ac)return;[659,880,1109,1319].forEach((hz,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.13;o.frequency.value=hz;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.6)})}
 if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js');navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='new-file'){chime();load()}});navigator.serviceWorker.startMessages()}
-if(store('seen')){greet();post({action:'hello',device:dev});onboard()}else $('#w').showModal();
+if(store('seen')){greet();visit();onboard()}else $('#w').showModal();
 load().catch(e=>$('#l').textContent=e.message);
 </script></body></html>

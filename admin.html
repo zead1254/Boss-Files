@@ -34,7 +34,7 @@ footer{text-align:center;padding:30px 16px;font-family:Alexandria,sans-serif;col
 dialog{border:0;border-radius:24px;padding:24px;width:min(92vw,360px);background:#fff;color:var(--ink);text-align:center}dialog::backdrop{background:#14284b99}
 </style></head><body><header><img src="icon-192.png" alt=""><div class="wrap"><h1>لوحة الأدمن</h1>ارفع ورتب ملفاتك</div></header><main class="wrap">
 <div class="box" id="lg"><input id="pw" type="password" placeholder="الباسورد" onkeydown="if(event.key==='Enter')login()"><button class="p" onclick="login()">دخول</button></div>
-<div id="app" hidden><div class="box" id="st"></div><label><input type="checkbox" id="nt" checked style="width:auto"> ابعت إشعار للطلبة لما أرفع</label>
+<div id="app" hidden><div class="box" id="st"></div><details class="box" ontoggle="if(this.open)loadUsers()"><summary>المستخدمين (طرد ورجوع)</summary><input id="uq" placeholder="دوّر بالاسم" oninput="showUsers()"><div id="us"></div></details><label><input type="checkbox" id="nt" checked style="width:auto"> ابعت إشعار للطلبة لما أرفع</label>
 <div class="box"><input id="sn" placeholder="اسم مادة جديدة"><button class="p" onclick="addSub()">إضافة المادة</button></div>
 <nav class="tabs" id="t"></nav>
 <div id="work"><div class="tabs"><button onclick="moveSub(-1)">قدّم المادة</button><button onclick="moveSub(1)">أخّر المادة</button><button onclick="renSub()">تغيير الاسم</button><button onclick="del('subjects',cur)">حذف المادة</button></div>
@@ -47,7 +47,10 @@ const href=f=>f.path?URL_+'/storage/v1/object/public/lectures/'+f.path:(/^https?
 const tabs=()=>subs.map(s=>`<button class="${s.id===cur?'on':''}" onclick="cur='${s.id}';render()">${esc(s.name)}</button>`).join('');
 function lists(admin){return [['before','قبل الميد ترم'],['after','بعد الميد ترم']].map(([t,n])=>{const l=files.filter(f=>f.subject_id===cur&&f.term===t);return `<h3>${n}</h3>`+(l.map((f,i)=>`<div class="f"><div><b>${i+1}. ${esc(f.title)}</b><p>${esc(f.caption)}</p></div><a class="btn p" href="${esc(href(f))}" target="_blank" rel="noopener">فتح الملف</a>${admin?`<button onclick="move('${f.id}',-1)">▲</button><button onclick="move('${f.id}',1)">▼</button><button onclick="edit('${f.id}')">تعديل</button><button onclick="del('files','${f.id}')">حذف</button>`:''}</div>`).join('')||'<p>لسه مفيش ملفات هنا.</p>')}).join('')}
 
-let pass='';
+let pass='',users=[];
+async function loadUsers(){try{users=await api({action:'users'});showUsers()}catch(e){alert(e.message)}}
+function showUsers(){const q=$('#uq').value.trim();$('#us').innerHTML=users.filter(u=>u.name.includes(q)).map(u=>`<div class="f"><div><b>${esc(u.name||'زائر بدون اسم')}</b><p>${u.banned?'مطرود | ':''}آخر دخول: ${new Date(u.last_at).toLocaleString('ar-EG')} | جهاز ${u.device.slice(0,4)}</p></div><button onclick="ban('${u.device}',${!u.banned})">${u.banned?'رجّعه':'اطرده'}</button></div>`).join('')||'<p>مفيش حد.</p>'}
+async function ban(device,banned){if(banned&&!confirm('تطرد المستخدم ده؟'))return;try{await api({action:'ban',device,banned});await loadUsers()}catch(e){alert(e.message)}}
 async function stats(){const d=await api({action:'stats'});$('#st').innerHTML=`<h2>الإحصائيات</h2><p>الزوار: <b>${d.visitors}</b> | آخر 24 ساعة: <b>${d.today}</b> | مفعّلين الإشعارات: <b>${d.subs}</b></p><b>أكتر المواد فتحًا</b>${d.top.map(t=>`<div>${esc(t.name)}: ${t.c}<div style="height:8px;border-radius:8px;background:var(--gold);width:${t.c/d.top[0].c*100}%"></div></div>`).join('')||'<p>لسه محدش فتح ملفات.</p>'}<p>الأسماء: ${d.names.map(esc).join('، ')||'لسه'}</p><button onclick="stats().catch(e=>alert(e.message))">تحديث</button>`}
 async function api(b){const r=await fetch(URL_+'/functions/v1/lf-admin',{method:'POST',headers:{'content-type':'application/json','x-pass':encodeURIComponent(pass)},body:JSON.stringify(b)});const d=await r.json();if(!r.ok)throw Error(d.error||'حصل خطأ');return d}
 const run=async fn=>{try{await fn();await load()}catch(e){alert(e.message)}};
