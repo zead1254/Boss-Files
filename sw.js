@@ -1,4 +1,4 @@
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open('boss').then(x=>x.put(e.request,c));return r}).catch(()=>caches.match(e.request)))});
-self.addEventListener('push',e=>{const d=e.data?e.data.json():{};e.waitUntil(self.registration.showNotification(d.title||'Boss Files',{body:d.body,icon:'icon-192.png',badge:'icon-192.png',dir:'rtl'}))});
+self.addEventListener('push',e=>{const d=e.data?e.data.json():{};e.waitUntil(Promise.all([self.registration.showNotification(d.title||'Boss Files',{body:d.body,icon:'icon-192.png',badge:'icon-192.png',dir:'rtl',requireInteraction:true,vibrate:[300,120,300,120,500],silent:false}),clients.matchAll({type:'window'}).then(l=>l.forEach(c=>c.postMessage('new-file')))]))});
 self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.openWindow('./'))});
