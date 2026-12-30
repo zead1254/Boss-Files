@@ -48,10 +48,35 @@ const F=URL_+'/functions/v1/lf-admin',post=b=>fetch(F,{method:'POST',headers:{'c
 const store=(k,v)=>{try{if(v!==undefined)localStorage.setItem(k,v);return localStorage.getItem(k)}catch(e){return null}};
 const uid=()=>'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
 const dev=store('dev')||uid();store('dev',dev);
+const SITE=()=>location.href.split('#')[0].split('?')[0].replace(/index\.html$/,'');
+let pdfLib,ready={};
+const lib=()=>pdfLib||(pdfLib=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js';s.onload=()=>ok(window.PDFLib);s.onerror=()=>{pdfLib=null;s.remove();no()};document.head.appendChild(s)}));
+async function stamp(bytes,type,link){const L=await lib();let doc;
+if(type==='pdf')doc=await L.PDFDocument.load(bytes);else{doc=await L.PDFDocument.create();const im=await(type==='png'?doc.embedPng(bytes):doc.embedJpg(bytes)),k=Math.min(1,595/im.width),p=doc.addPage([im.width*k,im.height*k]);p.drawImage(im,{x:0,y:0,width:im.width*k,height:im.height*k})}
+const font=await doc.embedFont(L.StandardFonts.HelveticaBold),text='Boss Files  |  '+link;
+for(const p of doc.getPages()){const b=p.getCropBox(),h=28,y=b.y-h,size=Math.min(11,(b.width-20)/font.widthOfTextAtSize(text,1));
+p.setMediaBox(b.x,y,b.width,b.height+h);p.setCropBox(b.x,y,b.width,b.height+h);
+p.drawRectangle({x:b.x,y,width:b.width,height:h,color:L.rgb(.12,.37,.92)});p.drawText(text,{x:b.x+10,y:y+10,size,font,color:L.rgb(1,1,1)});
+p.node.addAnnot(doc.context.register(doc.context.obj({Type:'Annot',Subtype:'Link',Rect:[b.x,y,b.x+b.width,y+h],Border:[0,0,0],A:{Type:'Action',S:'URI',URI:L.PDFString.of(link)}})))}
+return doc.save()}
+async function prepare(f){const link=SITE(),text=f.title+'\n'+link;
+if(!f.path)return{text:f.title+'\n'+href(f)+'\n\nمن Boss Files: '+link};
+const r=await fetch(href(f));if(!r.ok)throw 0;let data=await r.arrayBuffer(),ext=f.path.split('.').pop().toLowerCase(),mime=r.headers.get('content-type')||'application/octet-stream';
+const type={pdf:'pdf',png:'png',jpg:'jpg',jpeg:'jpg'}[ext];
+if(type)try{data=await stamp(data,type,link);ext='pdf';mime='application/pdf'}catch(e){}
+return{text,files:[new File([data],f.title.replace(/\.[A-Za-z0-9]{1,5}$/,'').replace(/[\\/:*?"<>|]/g,' ')+'.'+ext,{type:mime})]}}
+function save(file){const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+async function share(id,btn){const f=files.find(x=>x.id===id);btn.disabled=true;
+try{if(!ready[id]){btn.textContent='بيجهز…';ready[id]=await prepare(f)}const d=ready[id];
+if(navigator.share&&(!d.files||navigator.canShare?.({files:d.files})))await navigator.share(d);
+else if(d.files){save(d.files[0]);alert('الملف اتنزل، ابعته من التنزيلات')}else{await navigator.clipboard.writeText(d.text);alert('اللينك اتنسخ')}
+btn.textContent='📤 شير'}
+catch(e){btn.textContent=e?.name==='NotAllowedError'?'✅ اضغط تاني للإرسال':'📤 شير';if(e?.name!=='NotAllowedError'&&e?.name!=='AbortError')alert('تعذر تجهيز الملف، جرّب تاني')}
+btn.disabled=false}
 function greet(){const n=store('name');if(n)$('#hi').textContent='منوّر يا '+n+' 👋'}
 function hello(n){store('seen','1');if(n)store('name',n);$('#w').close();greet();post({action:'hello',device:dev,name:n})}
 function open_(id){post({action:'open',device:dev,file:id})}
-const row=(f,extra)=>`<div class="f"><div><b>${esc(f.title)}</b><p>${esc(extra||f.caption)}</p></div><a class="btn p" href="${esc(href(f))}" target="_blank" rel="noopener" onclick="open_('${f.id}')">افتح</a></div>`;
+const row=(f,extra)=>`<div class="f"><div><b>${esc(f.title)}</b><p>${esc(extra||f.caption)}</p></div><a class="btn p" href="${esc(href(f))}" target="_blank" rel="noopener" onclick="open_('${f.id}')">افتح</a><button class="or" onclick="share('${f.id}',this)">📤 شير</button></div>`;
 function render(){const q=$('#q').value.trim().toLowerCase();cur=location.hash.slice(1);const s=subs.find(x=>x.id===cur);
 if(q){$('#l').innerHTML=files.filter(f=>(f.title+' '+f.caption).toLowerCase().includes(q)).map(f=>row(f,subs.find(x=>x.id===f.subject_id)?.name)).join('')||'<p>مفيش نتيجة.</p>';return}
 if(!s){$('#l').innerHTML='<div class="grid">'+subs.map(s=>`<button class="sub" onclick="location.hash='${s.id}'">${esc(s.name)}<small>الملفات: ${files.filter(f=>f.subject_id===s.id).length}</small></button>`).join('')+'</div>'+(subs.length?'':'<p>المواد هتنزل قريب.</p>');return}
