@@ -35,7 +35,7 @@ dialog{border:0;border-radius:24px;padding:24px;width:min(92vw,360px);background
 </style></head><body><header><img src="icon-512.png" alt="Boss Files"><h1 dir="ltr">Boss Files</h1><div id="hi">كل محاضراتك في مكان واحد</div>
 <div class="bar"><button class="p" onclick="install()">📲 نزّل التطبيق</button><button class="or" id="nb" onclick="notify()">🔔 فعّل الإشعارات</button><a class="btn wa" href="https://chat.whatsapp.com/HRZgCFLEPyEJD8Zta7jPNz?s=cl&p=a&iam=2" target="_blank" rel="noopener">جروب الواتساب</a></div></header>
 <main class="wrap"><input id="q" placeholder="🔍 دوّر على محاضرة" oninput="render()"><div id="l">جاري التحميل…</div></main><footer>ما تنسوش تدعوا للBoss 🤲</footer>
-<dialog id="w"><h2>أهلًا بيك 👋</h2><p>اكتب اسمك لو حابب.</p><input id="nm" maxlength="40" placeholder="اسمك (اختياري)"><div class="bar"><button class="p" onclick="hello($('#nm').value.trim())">دخول</button><button onclick="hello('')">تخطي</button></div></dialog><script>const URL_='https://jralocxmpotlpiknexxf.supabase.co',KEY='sb_publishable_zKRgAZxB033BpTsZDMLNNA_nrNr154w';
+<dialog id="ob" oncancel="event.preventDefault()"><h2 id="oh"></h2><p id="op"></p><button class="p" id="ok"></button></dialog><dialog id="w"><h2>أهلًا بيك 👋</h2><p>اكتب اسمك لو حابب.</p><input id="nm" maxlength="40" placeholder="اسمك (اختياري)"><div class="bar"><button class="p" onclick="hello($('#nm').value.trim())">دخول</button><button onclick="hello('')">تخطي</button></div></dialog><script>const URL_='https://jralocxmpotlpiknexxf.supabase.co',KEY='sb_publishable_zKRgAZxB033BpTsZDMLNNA_nrNr154w';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let subs=[],files=[],cur=null;
 async function get(q){const r=await fetch(URL_+'/rest/v1/'+q,{headers:{apikey:KEY}});if(!r.ok)throw Error('تعذر تحميل البيانات');return r.json()}
@@ -73,8 +73,15 @@ else if(d.files){save(d.files[0]);alert('الملف اتنزل، ابعته من
 btn.textContent='📤 شير'}
 catch(e){btn.textContent=e?.name==='NotAllowedError'?'✅ اضغط تاني للإرسال':'📤 شير';if(e?.name!=='NotAllowedError'&&e?.name!=='AbortError')alert('تعذر تجهيز الملف، جرّب تاني')}
 btn.disabled=false}
+const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function ask(title,text,label,act){return new Promise(done=>{$('#oh').textContent=title;$('#op').textContent=text;const b=$('#ok');b.textContent=label;b.disabled=false;
+b.onclick=async()=>{b.disabled=true;const more=await act();if(more){$('#op').textContent=more;b.textContent='تمام';b.disabled=false;b.onclick=()=>{$('#ob').close();done()}}else{$('#ob').close();done()}};$('#ob').showModal()})}
+async function onboard(){
+if('Notification'in window&&'PushManager'in window){if(Notification.permission==='default')await ask('🔔 فعّل الإشعارات','عشان يوصلك كل ملف جديد أول ما ينزل. اضغط الزرار وبعدين «السماح».','فعّل الإشعارات',notify);else if(Notification.permission==='granted')notify()}
+if(!installed())await ask('📲 نزّل تطبيق Boss Files','هيبقى على شاشة موبايلك وتفتحه بضغطة.','نزّل التطبيق',async()=>{if(dp){const e=dp;dp=null;e.prompt();await e.userChoice;return}
+return /iphone|ipad|ipod/i.test(navigator.userAgent)?'افتح اللينك في Safari، دوس زر المشاركة، وبعدين «إضافة إلى الشاشة الرئيسية». بعدها افتح التطبيق وفعّل الإشعارات.':'من قائمة المتصفح ⋮ اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». لو فاتح من واتساب، افتح اللينك في Chrome الأول.'})}
 function greet(){const n=store('name');if(n)$('#hi').textContent='منوّر يا '+n+' 👋'}
-function hello(n){store('seen','1');if(n)store('name',n);$('#w').close();greet();post({action:'hello',device:dev,name:n})}
+function hello(n){store('seen','1');if(n)store('name',n);$('#w').close();greet();post({action:'hello',device:dev,name:n});onboard()}
 function open_(id){post({action:'open',device:dev,file:id})}
 const row=(f,extra)=>`<div class="f"><div><b>${esc(f.title)}</b><p>${esc(extra||f.caption)}</p></div><a class="btn p" href="${esc(href(f))}" target="_blank" rel="noopener" onclick="open_('${f.id}')">افتح</a><button class="or" onclick="share('${f.id}',this)">📤 شير</button></div>`;
 function render(){const q=$('#q').value.trim().toLowerCase();cur=location.hash.slice(1);const s=subs.find(x=>x.id===cur);
@@ -88,6 +95,6 @@ async function notify(){try{if(!('PushManager'in window))return alert('على ا
 const reg=await navigator.serviceWorker.ready,key=Uint8Array.from(atob("BITs5cJq-ODNcREF8f4AW4kLIh_YS4jIbQpp6sfBfKQRuRbqTFIFRwsCmFLQVbLp4BnIi2NEBsKUv276CuTeSks".replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});if(!(await post({action:'sub',sub})).ok)throw 0;$('#nb').textContent='✅ الإشعارات شغالة'}catch(e){alert('تعذر تفعيل الإشعارات، جرّب تاني')}}
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
-if(store('seen')){greet();post({action:'hello',device:dev})}else $('#w').showModal();
+if(store('seen')){greet();post({action:'hello',device:dev});onboard()}else $('#w').showModal();
 load().catch(e=>$('#l').textContent=e.message);
 </script></body></html>
