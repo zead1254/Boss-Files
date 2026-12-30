@@ -1,0 +1,68 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="icon" href="icon-192.png"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-512.png"><meta name="theme-color" content="#1f5eea"><title>Boss Files</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3f2;--card:#fff;--ink:#102a2e;--soft:#587074;--main:#0f5c63;--gold:#e0a526;--line:#d3e0de}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1d20;--card:#13292d;--ink:#e8f2f0;--soft:#9bb5b4;--main:#2c8d92;--line:#25444a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'IBM Plex Sans Arabic',sans-serif}
+header{background:#0f5c63;color:#fff;padding:36px 20px;border-bottom:6px solid var(--gold)}h1,h2,h3{font-family:Alexandria,sans-serif;margin:0}
+.wrap{max-width:900px;margin:auto}main{padding:24px 16px}
+button,.btn,input,select,textarea{font:inherit;border-radius:10px;border:1px solid var(--line);padding:8px 14px;background:var(--card);color:var(--ink)}
+button,.btn{cursor:pointer;text-decoration:none}.p{background:var(--main);border-color:var(--main);color:#fff}
+input,select,textarea{width:100%;margin-bottom:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.tabs .on{background:var(--gold);border-color:var(--gold);color:#102a2e;font-weight:600}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+h3{font-size:1.05rem;margin:22px 0 10px;color:var(--soft)}
+.f{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--card);border-inline-start:5px solid var(--main);border-radius:10px;padding:14px;margin-bottom:10px}
+.f>div{flex:1;min-width:180px}.f p{margin:0;color:var(--soft);white-space:pre-wrap}
+</style><style>
+:root{color-scheme:light;--bg:#f5f8ff;--card:#fff;--ink:#14284b;--soft:#5d6c88;--main:#1f5eea;--gold:#ff8a1f;--line:#dfe7f8}
+body{background:radial-gradient(circle at 100% 0,#dce8ff,transparent 40%),radial-gradient(circle at 0 30%,#ffe9d4,transparent 35%),var(--bg);min-height:100vh}
+header{background:none;color:var(--ink);border:0;text-align:center;padding:28px 16px 6px}
+header img{width:132px;height:132px;border-radius:50%;box-shadow:0 14px 36px #1f5eea40}
+header h1{font-size:2.1rem;margin-top:10px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+button,.btn{border-radius:30px;font-weight:600;transition:transform .12s}button:active,.btn:active{transform:scale(.96)}
+.or{background:var(--gold);border-color:var(--gold);color:#14284b}.wa{background:#127c45;border-color:#127c45;color:#fff}
+.box{border-radius:22px;box-shadow:0 8px 28px #1f5eea14}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 14px;margin-top:14px}
+.sub{position:relative;background:var(--main);color:#fff;border:0;border-radius:4px 20px 20px 20px;text-align:start;padding:26px 16px 16px;min-height:128px;font-family:Alexandria,sans-serif}
+.sub:before{content:"";position:absolute;top:-10px;right:0;width:46%;height:12px;background:inherit;border-radius:12px 12px 0 0}
+.sub:nth-child(even){background:var(--gold);color:#14284b}.sub small{display:block;font-family:'IBM Plex Sans Arabic';margin-top:10px}
+.tabs .on{background:var(--main);border-color:var(--main);color:#fff}
+.f{border-radius:16px;box-shadow:0 4px 16px #1f5eea12;border-inline-start-color:var(--gold)}
+footer{text-align:center;padding:30px 16px;font-family:Alexandria,sans-serif;color:var(--main)}
+dialog{border:0;border-radius:24px;padding:24px;width:min(92vw,360px);background:#fff;color:var(--ink);text-align:center}dialog::backdrop{background:#14284b99}
+</style></head><body><header><img src="icon-512.png" alt="Boss Files"><h1 dir="ltr">Boss Files</h1><div id="hi">كل محاضراتك في مكان واحد</div>
+<div class="bar"><button class="p" onclick="install()">📲 نزّل التطبيق</button><button class="or" id="nb" onclick="notify()">🔔 فعّل الإشعارات</button><a class="btn wa" href="https://chat.whatsapp.com/HRZgCFLEPyEJD8Zta7jPNz?s=cl&p=a&iam=2" target="_blank" rel="noopener">جروب الواتساب</a></div></header>
+<main class="wrap"><input id="q" placeholder="🔍 دوّر على محاضرة" oninput="render()"><div id="l">جاري التحميل…</div></main><footer>ما تنسوش تدعوا للBoss 🤲</footer>
+<dialog id="w"><h2>أهلًا بيك 👋</h2><p>اكتب اسمك لو حابب.</p><input id="nm" maxlength="40" placeholder="اسمك (اختياري)"><div class="bar"><button class="p" onclick="hello($('#nm').value.trim())">دخول</button><button onclick="hello('')">تخطي</button></div></dialog><script>const URL_='https://jralocxmpotlpiknexxf.supabase.co',KEY='sb_publishable_zKRgAZxB033BpTsZDMLNNA_nrNr154w';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let subs=[],files=[],cur=null;
+async function get(q){const r=await fetch(URL_+'/rest/v1/'+q,{headers:{apikey:KEY}});if(!r.ok)throw Error('تعذر تحميل البيانات');return r.json()}
+async function load(){[subs,files]=await Promise.all([get('lf_subjects?select=*&order=sort,name'),get('lf_files?select=*&order=sort,title')]);if(!subs.some(s=>s.id===cur))cur=subs[0]?.id||null;render()}
+const href=f=>f.path?URL_+'/storage/v1/object/public/lectures/'+f.path:(/^https?:/i.test(f.link)?f.link:'#');
+const tabs=()=>subs.map(s=>`<button class="${s.id===cur?'on':''}" onclick="cur='${s.id}';render()">${esc(s.name)}</button>`).join('');
+function lists(admin){return [['before','قبل الميد ترم'],['after','بعد الميد ترم']].map(([t,n])=>{const l=files.filter(f=>f.subject_id===cur&&f.term===t);return `<h3>${n}</h3>`+(l.map((f,i)=>`<div class="f"><div><b>${i+1}. ${esc(f.title)}</b><p>${esc(f.caption)}</p></div><a class="btn p" href="${esc(href(f))}" target="_blank" rel="noopener">فتح الملف</a>${admin?`<button onclick="move('${f.id}',-1)">▲</button><button onclick="move('${f.id}',1)">▼</button><button onclick="edit('${f.id}')">تعديل</button><button onclick="del('files','${f.id}')">حذف</button>`:''}</div>`).join('')||'<p>لسه مفيش ملفات هنا.</p>')}).join('')}
+
+const F=URL_+'/functions/v1/lf-admin',post=b=>fetch(F,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b),keepalive:true});
+const store=(k,v)=>{try{if(v!==undefined)localStorage.setItem(k,v);return localStorage.getItem(k)}catch(e){return null}};
+const uid=()=>'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+const dev=store('dev')||uid();store('dev',dev);
+function greet(){const n=store('name');if(n)$('#hi').textContent='منوّر يا '+n+' 👋'}
+function hello(n){store('seen','1');if(n)store('name',n);$('#w').close();greet();post({action:'hello',device:dev,name:n})}
+function open_(id){post({action:'open',device:dev,file:id})}
+const row=(f,extra)=>`<div class="f"><div><b>${esc(f.title)}</b><p>${esc(extra||f.caption)}</p></div><a class="btn p" href="${esc(href(f))}" target="_blank" rel="noopener" onclick="open_('${f.id}')">افتح</a></div>`;
+function render(){const q=$('#q').value.trim().toLowerCase();cur=location.hash.slice(1);const s=subs.find(x=>x.id===cur);
+if(q){$('#l').innerHTML=files.filter(f=>(f.title+' '+f.caption).toLowerCase().includes(q)).map(f=>row(f,subs.find(x=>x.id===f.subject_id)?.name)).join('')||'<p>مفيش نتيجة.</p>';return}
+if(!s){$('#l').innerHTML='<div class="grid">'+subs.map(s=>`<button class="sub" onclick="location.hash='${s.id}'">${esc(s.name)}<small>الملفات: ${files.filter(f=>f.subject_id===s.id).length}</small></button>`).join('')+'</div>'+(subs.length?'':'<p>المواد هتنزل قريب.</p>');return}
+$('#l').innerHTML=`<button onclick="location.hash=''">رجوع للمواد</button><h2 style="margin-top:16px">${esc(s.name)}</h2>`+[['before','قبل الميد ترم'],['after','بعد الميد ترم']].map(([t,n])=>`<h3>${n}</h3>`+(files.filter(f=>f.subject_id===s.id&&f.term===t).map(f=>row(f)).join('')||'<p>لسه مفيش ملفات هنا.</p>')).join('')}
+onhashchange=render;
+let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+function install(){if(dp){dp.prompt();dp=null}else alert('آيفون: افتح في Safari ثم زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».\nأندرويد: من قائمة المتصفح ⋮ اختار «تثبيت التطبيق».')}
+async function notify(){try{if(!('PushManager'in window))return alert('على الآيفون لازم تنزّل التطبيق الأول وتفتحه من الشاشة الرئيسية');if(await Notification.requestPermission()!=='granted')return alert('الإشعارات مقفولة من إعدادات المتصفح');
+const reg=await navigator.serviceWorker.ready,key=Uint8Array.from(atob("BITs5cJq-ODNcREF8f4AW4kLIh_YS4jIbQpp6sfBfKQRuRbqTFIFRwsCmFLQVbLp4BnIi2NEBsKUv276CuTeSks".replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});if(!(await post({action:'sub',sub})).ok)throw 0;$('#nb').textContent='✅ الإشعارات شغالة'}catch(e){alert('تعذر تفعيل الإشعارات، جرّب تاني')}}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+if(store('seen')){greet();post({action:'hello',device:dev})}else $('#w').showModal();
+load().catch(e=>$('#l').textContent=e.message);
+</script></body></html>

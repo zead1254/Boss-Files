@@ -1,0 +1,71 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="icon" href="icon-192.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أدمن Boss Files</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3f2;--card:#fff;--ink:#102a2e;--soft:#587074;--main:#0f5c63;--gold:#e0a526;--line:#d3e0de}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1d20;--card:#13292d;--ink:#e8f2f0;--soft:#9bb5b4;--main:#2c8d92;--line:#25444a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'IBM Plex Sans Arabic',sans-serif}
+header{background:#0f5c63;color:#fff;padding:36px 20px;border-bottom:6px solid var(--gold)}h1,h2,h3{font-family:Alexandria,sans-serif;margin:0}
+.wrap{max-width:900px;margin:auto}main{padding:24px 16px}
+button,.btn,input,select,textarea{font:inherit;border-radius:10px;border:1px solid var(--line);padding:8px 14px;background:var(--card);color:var(--ink)}
+button,.btn{cursor:pointer;text-decoration:none}.p{background:var(--main);border-color:var(--main);color:#fff}
+input,select,textarea{width:100%;margin-bottom:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.tabs .on{background:var(--gold);border-color:var(--gold);color:#102a2e;font-weight:600}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+h3{font-size:1.05rem;margin:22px 0 10px;color:var(--soft)}
+.f{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--card);border-inline-start:5px solid var(--main);border-radius:10px;padding:14px;margin-bottom:10px}
+.f>div{flex:1;min-width:180px}.f p{margin:0;color:var(--soft);white-space:pre-wrap}
+</style><style>
+:root{color-scheme:light;--bg:#f5f8ff;--card:#fff;--ink:#14284b;--soft:#5d6c88;--main:#1f5eea;--gold:#ff8a1f;--line:#dfe7f8}
+body{background:radial-gradient(circle at 100% 0,#dce8ff,transparent 40%),radial-gradient(circle at 0 30%,#ffe9d4,transparent 35%),var(--bg);min-height:100vh}
+header{background:none;color:var(--ink);border:0;text-align:center;padding:28px 16px 6px}
+header img{width:132px;height:132px;border-radius:50%;box-shadow:0 14px 36px #1f5eea40}
+header h1{font-size:2.1rem;margin-top:10px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+button,.btn{border-radius:30px;font-weight:600;transition:transform .12s}button:active,.btn:active{transform:scale(.96)}
+.or{background:var(--gold);border-color:var(--gold);color:#14284b}.wa{background:#127c45;border-color:#127c45;color:#fff}
+.box{border-radius:22px;box-shadow:0 8px 28px #1f5eea14}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 14px;margin-top:14px}
+.sub{position:relative;background:var(--main);color:#fff;border:0;border-radius:4px 20px 20px 20px;text-align:start;padding:26px 16px 16px;min-height:128px;font-family:Alexandria,sans-serif}
+.sub:before{content:"";position:absolute;top:-10px;right:0;width:46%;height:12px;background:inherit;border-radius:12px 12px 0 0}
+.sub:nth-child(even){background:var(--gold);color:#14284b}.sub small{display:block;font-family:'IBM Plex Sans Arabic';margin-top:10px}
+.tabs .on{background:var(--main);border-color:var(--main);color:#fff}
+.f{border-radius:16px;box-shadow:0 4px 16px #1f5eea12;border-inline-start-color:var(--gold)}
+footer{text-align:center;padding:30px 16px;font-family:Alexandria,sans-serif;color:var(--main)}
+dialog{border:0;border-radius:24px;padding:24px;width:min(92vw,360px);background:#fff;color:var(--ink);text-align:center}dialog::backdrop{background:#14284b99}
+</style></head><body><header><img src="icon-192.png" alt=""><div class="wrap"><h1>لوحة الأدمن</h1>ارفع ورتب ملفاتك</div></header><main class="wrap">
+<div class="box" id="lg"><input id="pw" type="password" placeholder="الباسورد" onkeydown="if(event.key==='Enter')login()"><button class="p" onclick="login()">دخول</button></div>
+<div id="app" hidden><div class="box" id="st"></div><label><input type="checkbox" id="nt" checked style="width:auto"> ابعت إشعار للطلبة لما أرفع</label>
+<div class="box"><input id="sn" placeholder="اسم مادة جديدة"><button class="p" onclick="addSub()">إضافة المادة</button></div>
+<nav class="tabs" id="t"></nav>
+<div id="work"><div class="tabs"><button onclick="moveSub(-1)">قدّم المادة</button><button onclick="moveSub(1)">أخّر المادة</button><button onclick="renSub()">تغيير الاسم</button><button onclick="del('subjects',cur)">حذف المادة</button></div>
+<div class="box"><input id="ti" placeholder="عنوان المحاضرة"><textarea id="ca" placeholder="كابشن أو معلومة عن المحاضرة"></textarea><select id="te"><option value="before">قبل الميد ترم</option><option value="after">بعد الميد ترم</option></select><input id="fi" type="file" multiple><input id="li" placeholder="أو الصق لينك (Drive / YouTube)" dir="ltr"><button class="p" id="up" onclick="add()">رفع ونشر</button></div><div id="l"></div></div></div></main><script>const URL_='https://jralocxmpotlpiknexxf.supabase.co',KEY='sb_publishable_zKRgAZxB033BpTsZDMLNNA_nrNr154w';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let subs=[],files=[],cur=null;
+async function get(q){const r=await fetch(URL_+'/rest/v1/'+q,{headers:{apikey:KEY}});if(!r.ok)throw Error('تعذر تحميل البيانات');return r.json()}
+async function load(){[subs,files]=await Promise.all([get('lf_subjects?select=*&order=sort,name'),get('lf_files?select=*&order=sort,title')]);if(!subs.some(s=>s.id===cur))cur=subs[0]?.id||null;render()}
+const href=f=>f.path?URL_+'/storage/v1/object/public/lectures/'+f.path:(/^https?:/i.test(f.link)?f.link:'#');
+const tabs=()=>subs.map(s=>`<button class="${s.id===cur?'on':''}" onclick="cur='${s.id}';render()">${esc(s.name)}</button>`).join('');
+function lists(admin){return [['before','قبل الميد ترم'],['after','بعد الميد ترم']].map(([t,n])=>{const l=files.filter(f=>f.subject_id===cur&&f.term===t);return `<h3>${n}</h3>`+(l.map((f,i)=>`<div class="f"><div><b>${i+1}. ${esc(f.title)}</b><p>${esc(f.caption)}</p></div><a class="btn p" href="${esc(href(f))}" target="_blank" rel="noopener">فتح الملف</a>${admin?`<button onclick="move('${f.id}',-1)">▲</button><button onclick="move('${f.id}',1)">▼</button><button onclick="edit('${f.id}')">تعديل</button><button onclick="del('files','${f.id}')">حذف</button>`:''}</div>`).join('')||'<p>لسه مفيش ملفات هنا.</p>')}).join('')}
+
+let pass='';
+async function stats(){const d=await api({action:'stats'});$('#st').innerHTML=`<h2>الإحصائيات</h2><p>الزوار: <b>${d.visitors}</b> | آخر 24 ساعة: <b>${d.today}</b> | مفعّلين الإشعارات: <b>${d.subs}</b></p><b>أكتر المواد فتحًا</b>${d.top.map(t=>`<div>${esc(t.name)}: ${t.c}<div style="height:8px;border-radius:8px;background:var(--gold);width:${t.c/d.top[0].c*100}%"></div></div>`).join('')||'<p>لسه محدش فتح ملفات.</p>'}<p>الأسماء: ${d.names.map(esc).join('، ')||'لسه'}</p><button onclick="stats().catch(e=>alert(e.message))">تحديث</button>`}
+async function api(b){const r=await fetch(URL_+'/functions/v1/lf-admin',{method:'POST',headers:{'content-type':'application/json','x-pass':encodeURIComponent(pass)},body:JSON.stringify(b)});const d=await r.json();if(!r.ok)throw Error(d.error||'حصل خطأ');return d}
+const run=async fn=>{try{await fn();await load()}catch(e){alert(e.message)}};
+async function login(){pass=$('#pw').value;try{await api({action:'login'});$('#lg').hidden=true;$('#app').hidden=false;await load();await stats()}catch(e){alert(e.message)}}
+function render(){$('#t').innerHTML=tabs();$('#work').hidden=!cur;$('#l').innerHTML=cur?lists(true):''}
+const save=(table,row,id)=>api({action:'save',table,row,id});
+const addSub=()=>run(async()=>{const name=$('#sn').value.trim();if(!name)return;await save('subjects',{name,sort:subs.length});$('#sn').value=''});
+const renSub=()=>{const s=subs.find(x=>x.id===cur),name=prompt('اسم المادة',s.name);if(name?.trim())run(()=>save('subjects',{name:name.trim()},cur))};
+function swap(list,id,d){const a=list.map(x=>x.id),i=a.indexOf(id),j=i+d;if(j<0||j>=a.length)return null;[a[i],a[j]]=[a[j],a[i]];return a}
+function moveSub(d){const ids=swap(subs,cur,d);if(ids)run(()=>api({action:'order',table:'subjects',ids}))}
+function move(id,d){const f=files.find(x=>x.id===id),ids=swap(files.filter(x=>x.subject_id===f.subject_id&&x.term===f.term),id,d);if(ids)run(()=>api({action:'order',table:'files',ids}))}
+function edit(id){const f=files.find(x=>x.id===id),title=prompt('العنوان',f.title);if(title===null)return;const caption=prompt('الكابشن',f.caption);if(caption===null)return;const after=confirm('المحاضرة بعد الميد ترم؟\nموافق = بعد، إلغاء = قبل');run(()=>save('files',{title:title.trim()||f.title,caption,term:after?'after':'before'},id))}
+function del(table,id){if(confirm('متأكد من الحذف؟ مش هينفع ترجعه'))run(()=>api({action:'delete',table,id}))}
+async function add(){const list=[...$('#fi').files],link=$('#li').value.trim(),title=$('#ti').value.trim(),sid=cur,term=$('#te').value,caption=$('#ca').value;
+if(!list.length&&!/^https?:/i.test(link))return alert('اختار ملف أو حط لينك صحيح');
+const b=$('#up');b.disabled=true;b.textContent='جاري الرفع…';let n=files.filter(f=>f.subject_id===sid&&f.term===term).length;
+await run(async()=>{for(const file of list.length?list:[null]){let path=null;if(file){const s=await api({action:'sign',name:file.name});const r=await fetch(s.url,{method:'PUT',headers:{'content-type':file.type||'application/octet-stream'},body:file});if(!r.ok)throw Error('فشل رفع '+file.name+' (أقصى حجم غالبًا 50 ميجا)');path=s.path}
+await save('files',{subject_id:sid,term,caption,path,link:file?null:link,title:(list.length>1?'':title)||file?.name||'رابط',sort:n++})}
+if($('#nt').checked)await api({action:'notify',title:'ملف جديد في '+subs.find(s=>s.id===sid).name,body:title||list[0]?.name||'افتح Boss Files'});
+for(const x of ['#ti','#ca','#fi','#li'])$(x).value=''});b.disabled=false;b.textContent='رفع ونشر'}
+</script></body></html>
