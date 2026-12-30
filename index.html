@@ -32,10 +32,25 @@ button,.btn{border-radius:30px;font-weight:600;transition:transform .12s}button:
 .f{border-radius:16px;box-shadow:0 4px 16px #1f5eea12;border-inline-start-color:var(--gold)}
 footer{text-align:center;padding:30px 16px;font-family:Alexandria,sans-serif;color:var(--main)}
 dialog{border:0;border-radius:24px;padding:24px;width:min(92vw,360px);background:#fff;color:var(--ink);text-align:center}dialog::backdrop{background:#14284b99}
+.doc{counter-increment:doc;display:grid;grid-template-columns:58px 1fr;gap:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 8px 24px #14284b12}
+#l{counter-reset:doc}h3{counter-reset:doc;display:flex;align-items:center;gap:10px;color:var(--ink)}h3:after{content:"";flex:1;height:2px;background:var(--line)}
+.ico{--t:#1f5eea;width:58px;height:70px;background:var(--t);color:#fff;border-radius:10px;clip-path:polygon(18px 0,100% 0,100% 100%,0 100%,0 18px);display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font:700 13px Alexandria,sans-serif;direction:ltr}
+.pdf{--t:#d93636}.ppt{--t:#c4550a}.xls{--t:#127c45}.img{--t:#7b45d6}.vid{--t:#b8246b}
+.info{min-width:0;overflow-wrap:anywhere}.info b{display:block;font-size:1.05rem;line-height:1.6}.info b:before{content:counter(doc) ". ";color:var(--soft)}.info p{margin:4px 0 0;color:var(--soft);white-space:pre-wrap;font-size:.93rem}
+.acts{grid-column:1/-1;display:flex;gap:8px;border-top:1px dashed var(--line);padding-top:12px}.acts>*{flex:1;text-align:center}.acts .btn{flex:2}.acts button{background:transparent;border-color:var(--main);color:var(--ink)}
+.folds{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:18px 14px;margin-top:14px}
+.fold{--a:#2f6df6;--b:#1746b8;--t:#fff;position:relative;background:none;border:0;border-radius:0;padding:22px 0 0;min-height:178px;display:flex;color:var(--t);text-align:start}
+.fold:nth-child(3n+2){--a:#ffa544;--b:#ff8415;--t:#14284b}.fold:nth-child(3n){--a:#24427a;--b:#14284b}
+.fold:before{content:"";position:absolute;top:0;right:0;width:48%;height:40px;background:var(--b);border-radius:14px 14px 0 0}
+.fold .paper{position:absolute;top:11px;right:14px;left:12px;height:40px;background:#fff;border-radius:10px;transform:rotate(-3deg);box-shadow:0 -2px 8px #14284b22}
+.front{position:relative;flex:1;margin-top:8px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:16px 14px 12px;border-radius:18px;background:linear-gradient(150deg,var(--a),var(--b));box-shadow:0 14px 26px #14284b2e}
+.front b{font:700 1.05rem/1.6 Alexandria,sans-serif;overflow-wrap:anywhere}.front small{display:block}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips i{font-style:normal;font-size:.75rem;background:#ffffffe6;color:#14284b;border-radius:20px;padding:2px 9px}
+#sh .acts2{display:grid;gap:10px}
 </style></head><body><header><img src="icon-512.png" alt="Boss Files"><h1 dir="ltr">Boss Files</h1><div id="hi">كل محاضراتك في مكان واحد</div>
 <div class="bar"><button class="p" onclick="install()">📲 نزّل التطبيق</button><button class="or" id="nb" onclick="notify()">🔔 فعّل الإشعارات</button><a class="btn wa" href="https://chat.whatsapp.com/HRZgCFLEPyEJD8Zta7jPNz?s=cl&p=a&iam=2" target="_blank" rel="noopener">جروب الواتساب</a></div></header>
 <main class="wrap"><input id="q" placeholder="🔍 دوّر على محاضرة" oninput="render()"><div id="l">جاري التحميل…</div></main><footer>ما تنسوش تدعوا للBoss 🤲</footer>
-<dialog id="ob" oncancel="event.preventDefault()"><h2 id="oh"></h2><p id="op"></p><button class="p" id="ok"></button></dialog><dialog id="w"><h2>أهلًا بيك 👋</h2><p>اكتب اسمك لو حابب.</p><input id="nm" maxlength="40" placeholder="اسمك (اختياري)"><div class="bar"><button class="p" onclick="hello($('#nm').value.trim())">دخول</button><button onclick="hello('')">تخطي</button></div></dialog><script>const URL_='https://jralocxmpotlpiknexxf.supabase.co',KEY='sb_publishable_zKRgAZxB033BpTsZDMLNNA_nrNr154w';
+<dialog id="ob" oncancel="event.preventDefault()"><h2 id="oh"></h2><p id="op"></p><button class="p" id="ok"></button></dialog><dialog id="sh"><h2 id="st"></h2><div class="acts2"><button class="p" id="sl">🔗 شير لينك الملف</button><button class="or" id="sf"></button><button onclick="$('#sh').close()">إغلاق</button></div></dialog><dialog id="w"><h2>أهلًا بيك 👋</h2><p>اكتب اسمك لو حابب.</p><input id="nm" maxlength="40" placeholder="اسمك (اختياري)"><div class="bar"><button class="p" onclick="hello($('#nm').value.trim())">دخول</button><button onclick="hello('')">تخطي</button></div></dialog><script>const URL_='https://jralocxmpotlpiknexxf.supabase.co',KEY='sb_publishable_zKRgAZxB033BpTsZDMLNNA_nrNr154w';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let subs=[],files=[],cur=null;
 async function get(q){const r=await fetch(URL_+'/rest/v1/'+q,{headers:{apikey:KEY}});if(!r.ok)throw Error('تعذر تحميل البيانات');return r.json()}
@@ -66,12 +81,14 @@ const type={pdf:'pdf',png:'png',jpg:'jpg',jpeg:'jpg'}[ext];
 if(type)try{data=await stamp(data,type,link);ext='pdf';mime='application/pdf'}catch(e){}
 return{text,files:[new File([data],f.title.replace(/\.[A-Za-z0-9]{1,5}$/,'').replace(/[\\/:*?"<>|]/g,' ')+'.'+ext,{type:mime})]}}
 function save(file){const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
-async function share(id,btn){const f=files.find(x=>x.id===id);btn.disabled=true;
+function pick(id){const f=files.find(x=>x.id===id);$('#st').textContent=f.title;$('#sf').hidden=!f.path;$('#sf').textContent='📄 شير الملف نفسه';delete $('#sf').dataset.l;$('#sf').onclick=()=>share(id,$('#sf'));$('#sl').onclick=()=>shareLink(f);$('#sh').showModal()}
+async function shareLink(f){const url=SITE()+'#f-'+f.id;try{if(navigator.share)await navigator.share({title:f.title,text:f.title,url});else{await navigator.clipboard.writeText(url);alert('اللينك اتنسخ')}$('#sh').close()}catch(e){if(e.name!=='AbortError')prompt('انسخ اللينك',url)}}
+async function share(id,btn){const label=btn.dataset.l||(btn.dataset.l=btn.textContent);const f=files.find(x=>x.id===id);btn.disabled=true;
 try{if(!ready[id]){btn.textContent='بيجهز…';ready[id]=await prepare(f)}const d=ready[id];
 if(navigator.share&&(!d.files||navigator.canShare?.({files:d.files})))await navigator.share(d);
 else if(d.files){save(d.files[0]);alert('الملف اتنزل، ابعته من التنزيلات')}else{await navigator.clipboard.writeText(d.text);alert('اللينك اتنسخ')}
-btn.textContent='📤 شير'}
-catch(e){btn.textContent=e?.name==='NotAllowedError'?'✅ اضغط تاني للإرسال':'📤 شير';if(e?.name!=='NotAllowedError'&&e?.name!=='AbortError')alert('تعذر تجهيز الملف، جرّب تاني')}
+btn.textContent=label}
+catch(e){btn.textContent=e?.name==='NotAllowedError'?'✅ اضغط تاني للإرسال':label;if(e?.name!=='NotAllowedError'&&e?.name!=='AbortError')alert('تعذر تجهيز الملف، جرّب تاني')}
 btn.disabled=false}
 const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 function ask(title,text,label,act){return new Promise(done=>{$('#oh').textContent=title;$('#op').textContent=text;const b=$('#ok');b.textContent=label;b.disabled=false;
@@ -85,10 +102,13 @@ function visit(name){if(store('ban')==='1')block();post({action:'hello',device:d
 function greet(){const n=store('name');if(n)$('#hi').textContent='منوّر يا '+n+' 👋'}
 function hello(n){store('seen','1');if(n)store('name',n);$('#w').close();greet();visit(n);onboard()}
 function open_(id){post({action:'open',device:dev,file:id})}
-const row=(f,extra)=>`<div class="f"><div><b>${esc(f.title)}</b><p>${esc(extra||f.caption)}</p></div><a class="btn p" href="${esc(href(f))}" target="_blank" rel="noopener" onclick="open_('${f.id}')">افتح</a><button class="or" onclick="share('${f.id}',this)">📤 شير</button></div>`;
+function kind(f){if(!f.path)return['','🔗'];const e=f.path.split('.').pop().toLowerCase();
+for(const[c,l,r]of[['pdf','PDF',/^pdf$/],['','DOC',/^docx?$/],['ppt','PPT',/^pptx?$/],['xls','XLS',/^(xlsx?|csv)$/],['img','IMG',/^(png|jpe?g|webp|gif|heic)$/],['vid','▶',/^(mp4|mov|mkv|webm|mp3|m4a|wav|ogg)$/]])if(r.test(e))return[c,l];return['','FILE']}
+const row=(f,extra)=>{const[c,l]=kind(f),d=extra||f.caption;return `<article class="doc"><div class="ico ${c}">${l}</div><div class="info"><b><bdi>${esc(f.title)}</bdi></b>${d?`<p>${esc(d)}</p>`:''}</div><div class="acts"><a class="btn p" href="${esc(href(f))}" target="_blank" rel="noopener" onclick="open_('${f.id}')">افتح الملف</a><button onclick="pick('${f.id}')">📤 شير</button></div></article>`};
 function render(){const q=$('#q').value.trim().toLowerCase();cur=location.hash.slice(1);const s=subs.find(x=>x.id===cur);
 if(q){$('#l').innerHTML=files.filter(f=>(f.title+' '+f.caption).toLowerCase().includes(q)).map(f=>row(f,subs.find(x=>x.id===f.subject_id)?.name)).join('')||'<p>مفيش نتيجة.</p>';return}
-if(!s){$('#l').innerHTML='<div class="grid">'+subs.map(s=>`<button class="sub" onclick="location.hash='${s.id}'">${esc(s.name)}<small>الملفات: ${files.filter(f=>f.subject_id===s.id).length}</small></button>`).join('')+'</div>'+(subs.length?'':'<p>المواد هتنزل قريب.</p>');return}
+if(cur.startsWith('f-')){const f=files.find(x=>'f-'+x.id===cur);$('#l').innerHTML=f?`<h2>${esc(subs.find(x=>x.id===f.subject_id)?.name)}</h2><div style="margin:14px 0">${row(f)}</div><button onclick="location.hash='${f.subject_id}'">كل ملفات المادة</button>`:`<p>الملف ده مبقاش موجود.</p><button onclick="location.hash=''">كل المواد</button>`;return}
+if(!s){$('#l').innerHTML='<h3>المواد</h3><div class="folds">'+subs.map(s=>{const l=files.filter(f=>f.subject_id===s.id),b=l.filter(f=>f.term==='before').length;return `<button class="fold" onclick="location.hash='${s.id}'"><span class="paper"></span><span class="front"><span><b><bdi>${esc(s.name)}</bdi></b><small>الملفات: ${l.length}</small></span><span class="chips"><i>قبل الميد ${b}</i><i>بعد الميد ${l.length-b}</i></span></span></button>`}).join('')+'</div>'+(subs.length?'':'<p>المواد هتنزل قريب.</p>');return}
 $('#l').innerHTML=`<button onclick="location.hash=''">رجوع للمواد</button><h2 style="margin-top:16px">${esc(s.name)}</h2>`+[['before','قبل الميد ترم'],['after','بعد الميد ترم']].map(([t,n])=>`<h3>${n}</h3>`+(files.filter(f=>f.subject_id===s.id&&f.term===t).map(f=>row(f)).join('')||'<p>لسه مفيش ملفات هنا.</p>')).join('')}
 onhashchange=render;
 let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
